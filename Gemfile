@@ -40,4 +40,4 @@ end
 
 gem 'devise', '~> 4.9', '>= 4.9.4'
 gem 'devise-i18n'
-gem "hotwire-livereload", "~> 2.0", :group => :development
+gem "hotwire-livereload", "~> 2.1", :group => :development
