@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: "user1@example.com"
+  encrypted_password: "<%= Devise::Encryptor.digest(User, 'password123') %>"
+  name: "Test User One"
+  phone: "+421901234567"
+  gdpr_consent: true
+  gdpr_consent_date: "2025-07-02 10:00:00"
+  marketing_consent: false
+  address: "Bratislava, Slovakia"
+  latitude: 48.1486
+  longitude: 17.1077
+  travel_radius: 400
+
+two:
+  email: "user2@example.com"
+  encrypted_password: "<%= Devise::Encryptor.digest(User, 'password123') %>"
+  name: "Test User Two"
+  phone: "+421987654321"
+  gdpr_consent: true
+  gdpr_consent_date: "2025-07-02 10:00:00"
+  marketing_consent: true
+  address: "Košice, Slovakia"
+  latitude: 48.7164
+  longitude: 21.2611
+  travel_radius: 400

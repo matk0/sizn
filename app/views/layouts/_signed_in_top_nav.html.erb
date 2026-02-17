@@ -1,0 +1,6 @@
+<nav class="hidden md:flex space-x-6 items-center">
+  <%= link_to profile_path, class: "text-green-600 font-bold text-lg hover:text-green-700 transition-colors" do %>
+    <%= current_user.name %>
+  <% end %>
+  <%= link_to "Odhlásiť", destroy_user_session_path, data: { "turbo-method": :delete }, class: "text-gray-800 font-bold hover:text-gray-600 text-lg" %>
+</nav>

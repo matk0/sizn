@@ -1,0 +1,144 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <!-- Header -->
+  <div class="mb-8">
+    <%= link_to root_path, class: "inline-flex items-center text-gray-600 hover:text-gray-800 hover:underline transition-colors" do %>
+      ← Späť na zoznam
+    <% end %>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+    <div class="flex flex-col items-center">
+      <div class="mb-6">
+        <% if @food.image.present? %>
+          <%= image_tag @food.image, class: "w-48 h-48 rounded-full border-4 border-gray-200 object-cover" %>
+        <% else %>
+          <div class="w-48 h-48 rounded-full border-4 border-gray-200 bg-gray-100 flex items-center justify-center">
+            <span class="text-gray-500 text-lg">Bez obrázka</span>
+          </div>
+        <% end %>
+      </div>
+      
+      <h1 class="text-3xl font-bold text-gray-900 mb-4 text-center"><%= @food.name %></h1>
+      
+      <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 mb-4">
+        <%= @food.kind == 'fruit' ? 'Ovocie' : 'Zelenina' %>
+      </span>
+      
+      <!-- Food Information -->
+      <div class="space-y-3">
+        <!-- Harvest Season -->
+        <div class="flex items-center text-gray-700">
+          <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-sm">
+            <strong>Sezóna zberu:</strong> <%= @food.harvest_months.present? ? get_month_names(@food.harvest_months) : 'Nie je dostupné' %>
+          </span>
+        </div>
+        
+        <!-- Storage Info -->
+        <% if @food.storage_months.present? %>
+          <div class="flex items-center text-gray-700">
+            <svg class="w-5 h-5 text-amber-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+            <span class="text-sm">
+              <strong>Skladovanie:</strong> <%= get_month_names(@food.storage_months) %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="text-center mb-8">
+    <% unless user_signed_in? %>
+      <div class="flex justify-center space-x-4">
+        <%= link_to "Chcem Kúpiť", "#", 
+            data: { 
+              action: "click->modal-url#open",
+              modal_url: new_food_interest_path(@food, interest_type: "buy"),
+              modal_size: "md"
+            },
+            class: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors" %>
+        
+        <%= link_to "Chcem Predať", new_user_registration_path,
+            class: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+
+
+  <!-- Store Items Section -->
+  <% if @store_items.any? %>
+    <div class="bg-white rounded-lg shadow-sm p-6 mt-8">
+      <h3 class="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
+        <svg class="w-6 h-6 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H3m2 0h3M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+        Dostupné v e-stánkoch (<%= @store_items.count %>)
+      </h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @store_items.each do |store_item| %>
+          <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+            <!-- Store Info -->
+            <div class="flex items-center mb-3">
+              <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center mr-3">
+                <% if store_item.store.profile_picture.attached? %>
+                  <%= image_tag store_item.store.profile_picture, class: "w-10 h-10 rounded-lg object-cover" %>
+                <% else %>
+                  <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1z"/>
+                  </svg>
+                <% end %>
+              </div>
+              <div class="flex-1">
+                <%= link_to store_item.store, class: "font-medium text-gray-900 hover:text-green-600" do %>
+                  <%= store_item.store.name %>
+                <% end %>
+                <p class="text-sm text-gray-500"><%= store_item.store.user.name %></p>
+              </div>
+            </div>
+            
+            <!-- Product Details -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Cena:</span>
+                <span class="font-semibold text-lg text-gray-900"><%= store_item.formatted_price %></span>
+              </div>
+              
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Dostupné množstvo:</span>
+                <span class="text-sm font-medium text-gray-900"><%= store_item.quantity %> kg</span>
+              </div>
+              
+              <% if store_item.store.address.present? %>
+                <div class="flex items-start mt-3">
+                  <svg class="w-4 h-4 text-gray-400 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                  </svg>
+                  <span class="text-xs text-gray-500"><%= store_item.store.address %></span>
+                </div>
+              <% end %>
+            </div>
+            
+            <!-- Action Button -->
+            <div class="mt-4">
+              <%= link_to store_item.store, 
+                  class: "w-full inline-flex items-center justify-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors" do %>
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                Zobraziť e-stánok
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

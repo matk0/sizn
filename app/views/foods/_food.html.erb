@@ -1,0 +1,10 @@
+<%= link_to food_path(food), class: "flex items-center space-x-4 p-2 hover:bg-gray-50 rounded-lg transition-colors" do %>
+  <% if food.image.present? %>
+    <%= image_tag food.image, class: "w-16 h-16 object-cover rounded-lg" %>
+  <% else %>
+    <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-500 text-xs">
+      MISSING IMAGE
+    </div>
+  <% end %>
+  <p class="font-light text-sm"><%= food.name %></p>
+<% end %>

@@ -1,0 +1,148 @@
+<div class="max-w-4xl mx-auto p-6">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Správa osobných údajov (GDPR)</h1>
+  
+  <!-- Personal Data Summary -->
+  <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Prehľad vašich údajov</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-3">
+        <div class="flex justify-between">
+          <span class="text-gray-600">Email:</span>
+          <span class="font-medium"><%= @user.email %></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Meno:</span>
+          <span class="font-medium"><%= @user.name %></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Telefón:</span>
+          <span class="font-medium"><%= @user.phone.presence || 'Neuvedené' %></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Počet záujmov:</span>
+          <span class="font-medium"><%= @data_summary[:interests_count] %></span>
+        </div>
+      </div>
+      
+      <div class="space-y-3">
+        <div class="flex justify-between">
+          <span class="text-gray-600">Účet vytvorený:</span>
+          <span class="font-medium"><%= @data_summary[:account_age] %> nazad</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Posledná aktivita:</span>
+          <span class="font-medium"><%= time_ago_in_words(@data_summary[:last_login]) %> nazad</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">GDPR súhlas:</span>
+          <span class="font-medium">
+            <%= @user.gdpr_consent? ? 'Áno' : 'Nie' %>
+            <% if @user.gdpr_consent_date %>
+              (<%= l(@user.gdpr_consent_date, format: :short) %>)
+            <% end %>
+          </span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Uchovávanie do:</span>
+          <span class="font-medium">
+            <%= @user.data_retention_date ? l(@user.data_retention_date, format: :short) : 'Neurčené' %>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Consent Management -->
+  <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Správa súhlasov</h2>
+    
+    <%= form_with model: @user, url: gdpr_update_consent_path, local: true, class: "space-y-4" do |f| %>
+      <div class="space-y-4">
+        <label class="flex items-start space-x-3">
+          <%= f.check_box :gdpr_consent, class: "mt-1" %>
+          <div>
+            <span class="font-medium text-gray-900">Základný GDPR súhlas</span>
+            <p class="text-sm text-gray-600">
+              Súhlasím so spracovaním mojich osobných údajov na účely poskytovania služby.
+              <a href="<%= privacy_policy_path %>" class="text-blue-600 underline">Viac informácií</a>
+            </p>
+          </div>
+        </label>
+        
+        <label class="flex items-start space-x-3">
+          <%= f.check_box :marketing_consent, class: "mt-1" %>
+          <div>
+            <span class="font-medium text-gray-900">Marketing a komunikácia</span>
+            <p class="text-sm text-gray-600">
+              Súhlasím s posielaním marketingových emailov a noviniek o službe.
+            </p>
+          </div>
+        </label>
+      </div>
+      
+      <div class="pt-4">
+        <%= f.submit "Aktualizovať súhlasy", class: "bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700" %>
+      </div>
+    <% end %>
+  </div>
+  
+  <!-- Data Export -->
+  <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Export vašich údajov</h2>
+    <p class="text-gray-600 mb-4">
+      Môžete si stiahnuť všetky vaše osobné údaje, ktoré o vás uchovávame.
+    </p>
+    
+    <div class="space-x-4">
+      <%= link_to "Stiahnuť JSON", gdpr_export_data_path(format: :json), 
+          class: "bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 inline-block" %>
+      <%= link_to "Stiahnuť CSV", gdpr_export_data_path(format: :csv), 
+          class: "bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 inline-block" %>
+    </div>
+  </div>
+  
+  <!-- Account Deletion -->
+  <div class="bg-white rounded-lg shadow-lg border-l-4 border-red-500 p-6">
+    <h2 class="text-xl font-semibold text-red-800 mb-4">Vymazanie účtu</h2>
+    <p class="text-gray-600 mb-4">
+      Môžete požiadať o úplné vymazanie vašich osobných údajov. Táto akcia je <strong>nevratná</strong>.
+      Váš účet bude anonymizovaný a všetky osobné údaje budú odstránené.
+    </p>
+    
+    <%= form_with url: gdpr_request_deletion_path, local: true, class: "space-y-4" do |f| %>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Pre potvrdenie napíšte "ano":
+        </label>
+        <%= text_field_tag :confirm_deletion, '', 
+            class: "form-field w-full max-w-xs", 
+            placeholder: "ano" %>
+      </div>
+      
+      <div>
+        <%= f.submit "Vymazať môj účet", 
+            class: "bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700",
+            data: { 
+              confirm: "Ste si istí, že chcete vymazať váš účet? Táto akcia je nevratná!" 
+            } %>
+      </div>
+    <% end %>
+  </div>
+  
+  <!-- Legal Documents -->
+  <div class="bg-gray-50 rounded-lg p-6 mt-8">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Právne dokumenty</h2>
+    
+    <div class="space-y-2">
+      <%= link_to "Zásady ochrany osobných údajov", privacy_policy_path, 
+          class: "text-blue-600 hover:underline block" %>
+      <%= link_to "Podmienky používania", terms_of_service_path, 
+          class: "text-blue-600 hover:underline block" %>
+      <%= link_to "Cookie policy", cookie_policy_path, 
+          class: "text-blue-600 hover:underline block" %>
+      <%= link_to "Vaše GDPR práva", gdpr_rights_path, 
+          class: "text-blue-600 hover:underline block" %>
+    </div>
+  </div>
+</div>

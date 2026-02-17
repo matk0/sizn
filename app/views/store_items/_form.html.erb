@@ -1,0 +1,127 @@
+<%= form_with model: [@store, store_item], local: true, html: { class: "space-y-6" } do |f| %>
+  <% if store_item.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded-md p-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-red-800">Chyby vo formulári:</h3>
+          <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+            <% store_item.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Food Selection -->
+  <div class="bg-gray-50 rounded-lg p-6">
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Produkt</h2>
+    <div class="space-y-4">
+      <% if store_item.persisted? %>
+        <!-- Show current food (cannot be changed) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Potravina</label>
+          <div class="mt-1 flex items-center">
+            <div class="w-12 h-12 bg-white rounded-lg mr-3 overflow-hidden">
+              <% if store_item.food.image.present? %>
+                <%= image_tag store_item.food.image, 
+                    alt: store_item.food.name, 
+                    class: "w-full h-full object-cover" %>
+              <% else %>
+                <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+              <% end %>
+            </div>
+            <span class="text-lg font-medium text-gray-900 capitalize"><%= store_item.food.name %></span>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">Potravinu nie je možné zmeniť. Ak chcete predávať inú potravinu, vytvorte nový produkt.</p>
+        </div>
+      <% else %>
+        <!-- Select food for new item -->
+        <div>
+          <label for="store_item_food_id" class="block text-sm font-medium text-gray-700">Vyberte potravinu *</label>
+          <%= f.select :food_id, 
+              options_from_collection_for_select(available_foods, :id, :name, store_item.food_id), 
+              { prompt: "Vyberte potravinu..." },
+              { id: "store_item_food_id", class: field_css_classes(store_item, :food_id, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") } %>
+          <%= error_message_for(store_item, :food_id) %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Product Details -->
+  <div class="bg-gray-50 rounded-lg p-6">
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Dostupnosť a cena</h2>
+    <div class="space-y-4">
+      <!-- Quantity -->
+      <div>
+        <label for="store_item_quantity" class="block text-sm font-medium text-gray-700">Dostupné množstvo (kg) *</label>
+        <p class="text-xs text-gray-500 mt-0.5">Koľko kilogramov tohto produktu máte k dispozícii?</p>
+        <%= f.number_field :quantity, id: "store_item_quantity", 
+            step: 0.1, min: 0, max: 999999,
+            placeholder: "napríklad: 25.5",
+            class: field_css_classes(store_item, :quantity, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(store_item, :quantity) %>
+      </div>
+
+      <!-- Price Unit Selection -->
+      <div>
+        <label for="store_item_price_unit" class="block text-sm font-medium text-gray-700">Spôsob cenotvorby *</label>
+        <%= f.select :price_unit, 
+            options_for_select([
+              ["Cena za 100g", "per_100g"],
+              ["Cena za 1kg", "per_1kg"]
+            ], store_item.price_unit), 
+            { prompt: "Vyberte spôsob cenotvorby..." },
+            { id: "store_item_price_unit", class: field_css_classes(store_item, :price_unit, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") } %>
+        <%= error_message_for(store_item, :price_unit) %>
+      </div>
+
+      <!-- Unit Price -->
+      <div>
+        <label for="store_item_unit_price" class="block text-sm font-medium text-gray-700">Jednotková cena (€) *</label>
+        <p class="text-xs text-gray-500 mt-0.5">Zadajte cenu podľa vybraného spôsobu cenotvorby</p>
+        <%= f.number_field :unit_price, id: "store_item_unit_price", 
+            step: 0.01, min: 0, max: 999999,
+            placeholder: "napríklad: 2.50",
+            class: field_css_classes(store_item, :unit_price, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(store_item, :unit_price) %>
+      </div>
+
+      <!-- Availability Toggle -->
+      <div>
+        <label class="flex items-start space-x-3">
+          <%= f.check_box :is_available, class: "mt-1" %>
+          <div class="text-sm">
+            <span class="font-medium text-gray-900">Produkt je dostupný</span>
+            <p class="text-gray-600 mt-1">
+              Označte ak je produkt aktuálne dostupný na predaj. Nedostupné produkty sa nezobrazia zákazníkom.
+            </p>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="flex justify-between items-center">
+    <%= link_to store_store_items_path(@store), 
+        class: "inline-flex items-center px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2" do %>
+      Zrušiť
+    <% end %>
+    
+    <%= f.submit store_item.persisted? ? "Uložiť zmeny" : "Pridať produkt", 
+        class: "inline-flex items-center px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 font-medium" %>
+  </div>
+<% end %>
+

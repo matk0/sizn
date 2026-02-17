@@ -1,0 +1,212 @@
+<div class="max-w-4xl mx-auto p-6 prose prose-lg">
+  <h1>Zásady ochrany osobných údajov</h1>
+  
+  <p class="text-gray-600">Posledná aktualizácia: <%= Date.current.strftime("%d.%m.%Y") %></p>
+  
+  <h2>1. Správca osobných údajov</h2>
+  <p>
+    Správcom vašich osobných údajov je:<br>
+    <strong>Matej Lukášik</strong><br>
+    IČO: 50113801<br>
+    Adresa: Ulica Hlboká 5943/14, 917 01 Trnava<br>
+    Email: <a href="mailto:info@sizn.sk">info@sizn.sk</a>
+  </p>
+  
+  <h2>2. Aké osobné údaje spracovávame</h2>
+  <p>V rámci poskytovania našich služieb spracovávame tieto osobné údaje:</p>
+  
+  <h3>2.1 Registračné údaje</h3>
+  <ul>
+    <li><strong>Email</strong> - povinný, slúži ako hlavný identifikátor účtu</li>
+    <li><strong>Meno</strong> - povinné, pre identifikáciu pri komunikácii</li>
+    <li><strong>Telefónne číslo</strong> - nepovinné, pre kontakt medzi používateľmi</li>
+    <li><strong>Heslo</strong> - uložené v zašifrovanej forme pomocou bcrypt algoritmu</li>
+  </ul>
+  
+  <h3>2.2 Údaje o aktivite</h3>
+  <ul>
+    <li><strong>Záujmy o nákup/predaj</strong> - názov produktu, typ záujmu</li>
+    <li><strong>Časové značky</strong> - dátum registrácie, posledná aktivita</li>
+    <li><strong>Technické údaje</strong> - IP adresa v logoch (30 dní)</li>
+  </ul>
+  
+  <h3>2.3 Súhlas a nastavenia</h3>
+  <ul>
+    <li><strong>GDPR súhlas</strong> - dátum a čas udelenia súhlasu</li>
+    <li><strong>Marketingový súhlas</strong> - súhlas s posielaním noviniek</li>
+  </ul>
+  
+  <h2>3. Účel a právny základ spracovania</h2>
+  
+  <h3>3.1 Poskytovanie služby</h3>
+  <p><strong>Právny základ:</strong> Plnenie zmluvy (čl. 6 ods. 1 písm. b) GDPR)</p>
+  <ul>
+    <li>Vytvorenie a správa používateľského účtu</li>
+    <li>Sprostredkovanie kontaktu medzi kupujúcimi a predávajúcimi</li>
+    <li>Zabezpečenie funkčnosti platformy</li>
+  </ul>
+  
+  <h3>3.2 Komunikácia a podpora</h3>
+  <p><strong>Právny základ:</strong> Oprávnený záujem (čl. 6 ods. 1 písm. f) GDPR)</p>
+  <ul>
+    <li>Posielanie notifikácií o novych záujmoch</li>
+    <li>Technická podpora a riešenie problémov</li>
+    <li>Informovanie o zmenách v službe</li>
+  </ul>
+  
+  <h3>3.3 Marketing (voliteľný)</h3>
+  <p><strong>Právny základ:</strong> Súhlas (čl. 6 ods. 1 písm. a) GDPR)</p>
+  <ul>
+    <li>Posielanie marketingových emailov</li>
+    <li>Informovanie o novinkách a akciách</li>
+    <li>Prieskumy spokojnosti</li>
+  </ul>
+  
+  <h2>4. Doba uchovávania údajov</h2>
+  
+  <table class="w-full border-collapse border border-gray-300 my-6">
+    <thead>
+      <tr class="bg-gray-100">
+        <th class="border border-gray-300 p-3 text-left">Typ údaju</th>
+        <th class="border border-gray-300 p-3 text-left">Doba uchovávania</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="border border-gray-300 p-3">Registračné údaje</td>
+        <td class="border border-gray-300 p-3">Do zrušenia účtu alebo 2 roky od poslednej aktivity</td>
+      </tr>
+      <tr>
+        <td class="border border-gray-300 p-3">Záujmy a aktivity</td>
+        <td class="border border-gray-300 p-3">Do zrušenia účtu alebo 2 roky od poslednej aktivity</td>
+      </tr>
+      <tr>
+        <td class="border border-gray-300 p-3">Technické logy</td>
+        <td class="border border-gray-300 p-3">30 dní</td>
+      </tr>
+      <tr>
+        <td class="border border-gray-300 p-3">Reset hesla tokeny</td>
+        <td class="border border-gray-300 p-3">6 hodín</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <h2>5. Príjemcovia osobných údajov</h2>
+  <p>Vaše osobné údaje môžu byť sprístupnené:</p>
+  <ul>
+    <li><strong>Iným používateľom</strong> - meno a telefón pri vzájomnom kontakte</li>
+    <li><strong>Poskytovateľom hostingu</strong> - technické údaje na prevádzku</li>
+    <li><strong>Email službám</strong> - Mailgun pre doručovanie emailov</li>
+    <li><strong>Orgánom verejnej moci</strong> - na základe právnych požiadaviek</li>
+  </ul>
+  
+  <p>Všetci externí sprostredkovatelia sú zmluvne viazaní dodržiavať GDPR.</p>
+  
+  <h2>6. Vaše práva</h2>
+  
+  <p>Ako dotknutá osoba máte nasledovné práva:</p>
+  
+  <h3>6.1 Právo na prístup (čl. 15 GDPR)</h3>
+  <p>Máte právo získať potvrdenie, či spracovávame vaše osobné údaje a prístup k týmto údajom.</p>
+  
+  <h3>6.2 Právo na opravu (čl. 16 GDPR)</h3>
+  <p>Máte právo na opravu nepresných osobných údajov a doplnenie neúplných údajov.</p>
+  
+  <h3>6.3 Právo na výmaz (čl. 17 GDPR)</h3>
+  <p>Máte právo na vymazanie vašich osobných údajov ("právo byť zabudnutý").</p>
+  
+  <h3>6.4 Právo na prenosnosť údajov (čl. 20 GDPR)</h3>
+  <p>Máte právo získať vaše údaje v štruktúrovanom, bežne používanom formáte.</p>
+  
+  <h3>6.5 Právo namietať (čl. 21 GDPR)</h3>
+  <p>Máte právo namietať proti spracovaniu na základe oprávneného záujmu.</p>
+  
+  <h3>6.6 Právo odvolať súhlas</h3>
+  <p>Súhlas môžete kedykoľvek odvolať, čo neovplyvní zákonnosť spracovania pred odvolaním.</p>
+  
+  <h2>7. Ako uplatniť vaše práva</h2>
+  
+  <h3>7.1 Online správa údajov</h3>
+  <p>
+    Pre registrovaných používateľov je k dispozícii 
+    <a href="<%= gdpr_dashboard_path %>" class="text-blue-600 underline">GDPR dashboard</a>, 
+    kde môžete:
+  </p>
+  <ul>
+    <li>Zobraziť všetky vaše údaje</li>
+    <li>Exportovať údaje vo formáte JSON alebo CSV</li>
+    <li>Spravovať súhlasy</li>
+    <li>Požiadať o vymazanie účtu</li>
+  </ul>
+  
+  <h3>7.2 Kontakt</h3>
+  <p>
+    Pre uplatnenie vašich práv nás môžete kontaktovať na:<br>
+    Email: <a href="mailto:gdpr@sizn.sk">gdpr@sizn.sk</a><br>
+    Poštou: Matej Lukášik, Ulica Hlboká 5943/14, 917 01 Trnava
+  </p>
+  
+  <h2>8. Bezpečnosť údajov</h2>
+  
+  <p>Implementovali sme nasledovné bezpečnostné opatrenia:</p>
+  <ul>
+    <li><strong>Šifrovanie hesiel</strong> - bcrypt s 12 iteráciami</li>
+    <li><strong>HTTPS komunikácia</strong> - všetka komunikácia je šifrovaná</li>
+    <li><strong>Filtrovanie logov</strong> - citlivé údaje nie sú logované</li>
+    <li><strong>CSRF ochrana</strong> - ochrana proti podvrhnutiu požiadaviek</li>
+    <li><strong>Pravidelné bezpečnostné aktualizácie</strong></li>
+  </ul>
+  
+  <h2>9. Cookies a sledovanie</h2>
+  
+  <p>Používame nasledovné typy cookies:</p>
+  
+  <h3>9.1 Nevyhnutné cookies</h3>
+  <ul>
+    <li><strong>Session cookie</strong> - pre prihlásenie používateľa</li>
+    <li><strong>CSRF token</strong> - bezpečnostná ochrana</li>
+    <li><strong>Remember me</strong> - trvalé prihlásenie (voliteľné)</li>
+  </ul>
+  
+  <h3>9.2 Preferencie cookies</h3>
+  <ul>
+    <li><strong>Jazyk</strong> - pamätanie si jazykových nastavení</li>
+    <li><strong>Súhlas s cookies</strong> - pamätanie si súhlasu</li>
+  </ul>
+  
+  <p>Podrobnosti nájdete v našej <a href="<%= cookie_policy_path %>" class="text-blue-600 underline">Cookie policy</a>.</p>
+  
+  <h2>10. Zmeny v zásadách</h2>
+  
+  <p>
+    Tieto zásady môžeme aktualizovať. O významných zmenách vás budeme informovať 
+    emailom alebo upozornením na stránke minimálne 30 dní vopred.
+  </p>
+  
+  <h2>11. Sťažnosti</h2>
+  
+  <p>
+    Ak máte pocit, že porušujeme vaše práva, môžete podať sťažnosť na:<br>
+    <strong>Úrad na ochranu osobných údajov SR</strong><br>
+    Hraničná 12, 820 07 Bratislava<br>
+    Web: <a href="https://dataprotection.gov.sk" class="text-blue-600 underline">dataprotection.gov.sk</a>
+  </p>
+  
+  <h2>12. Kontaktné údaje</h2>
+  
+  <div class="bg-gray-100 p-6 rounded-lg my-6">
+    <h3>Správca údajov:</h3>
+    <p>
+      <strong>Matej Lukášik</strong><br>
+      IČO: 50113801<br>
+      Ulica Hlboká 5943/14<br>
+      917 01 Trnava<br>
+      Email: <a href="mailto:gdpr@sizn.sk">gdpr@sizn.sk</a>
+    </p>
+  </div>
+  
+  <p class="text-sm text-gray-600 mt-8">
+    Tieto zásady sú v súlade s Nariadením GDPR (EU) 2016/679 a zákonom č. 18/2018 Z.z. 
+    o ochrane osobných údajov.
+  </p>
+</div>

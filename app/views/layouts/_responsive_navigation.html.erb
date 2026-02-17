@@ -1,0 +1,150 @@
+<header class="border-b border-gray-100" data-controller="mobile-menu" data-action="keydown@window->mobile-menu#handleKeydown">
+  <div class="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- Logo section -->
+      <div class="flex-1 md:flex md:items-center md:gap-12">
+        <%= link_to root_path, class: "flex items-center" do %>
+          <%= image_tag "logo.png", alt: "Logo", class: "h-8 w-auto" %>
+          <div class="ml-3">
+            <span class="font-semibold text-gray-800 text-sm">sízn</span>
+            <% unless user_signed_in? %>
+              <p class="text-gray-600 text-xs hidden sm:block">Objav sezónne ovocie a zeleninu</p>
+            <% end %>
+          </div>
+        <% end %>
+        
+        <!-- Application navigation for all users -->
+        <% if user_signed_in? %>
+          <nav aria-label="Global" class="hidden md:block">
+            <ul class="flex items-center gap-6 text-sm">
+              <li>
+                <%= link_to "Dashboard", dashboard_path,
+                    class: "text-green-600 transition hover:text-green-700 font-medium" %>
+              </li>
+            </ul>
+          </nav>
+        <% end %>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="md:flex md:items-center md:gap-6">
+        <div class="flex items-center gap-4">
+          <% if user_signed_in? %>
+            <!-- Account-related links for signed-in users -->
+            <div class="hidden md:flex md:items-center md:gap-4">
+              <%= link_to profile_path, class: "text-green-600 font-semibold text-sm hover:text-green-700 transition-colors" do %>
+                <%= current_user.name %>
+              <% end %>
+              <%= link_to "Odhlásiť", destroy_user_session_path, 
+                  data: { "turbo-method": :delete }, 
+                  class: "rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %>
+            </div>
+          <% else %>
+            <!-- Navigation and auth for signed-out users -->
+            <div class="hidden md:flex md:items-center md:gap-4">
+              <nav aria-label="Global" class="hidden md:block">
+                <ul class="flex items-center gap-6 text-sm">
+                  <li>
+                    <%= link_to "prečo jesť sezónne?", root_path(anchor:"why-seasonal"), 
+                        class: "text-gray-500 transition hover:text-gray-500/75" %>
+                  </li>
+                  <li>
+                    <a href="mailto:matej.lukasik@icloud.com" 
+                       class="text-gray-500 transition hover:text-gray-500/75">kontakt</a>
+                  </li>
+                </ul>
+              </nav>
+              <%= link_to "Prihlásenie", new_user_session_path, 
+                  class: "rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %>
+              <%= link_to "Registrácia", new_user_registration_path, 
+                  class: "rounded-md bg-green-600 px-5 py-2.5 text-sm font-medium text-white shadow transition hover:bg-green-500" %>
+            </div>
+          <% end %>
+
+          <!-- Mobile menu button -->
+          <div class="block md:hidden">
+            <button data-mobile-menu-target="openButton" 
+                    data-action="click->mobile-menu#toggle"
+                    class="rounded bg-gray-100 p-2 text-gray-600 transition hover:text-gray-600/75">
+              <svg xmlns="http://www.w3.org/2000/svg" 
+                   class="h-5 w-5" 
+                   fill="none" 
+                   viewBox="0 0 24 24" 
+                   stroke="currentColor" 
+                   stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+
+            <button data-mobile-menu-target="closeButton" 
+                    data-action="click->mobile-menu#toggle"
+                    class="hidden rounded bg-gray-100 p-2 text-gray-600 transition hover:text-gray-600/75">
+              <svg xmlns="http://www.w3.org/2000/svg" 
+                   class="h-5 w-5" 
+                   fill="none" 
+                   viewBox="0 0 24 24" 
+                   stroke="currentColor" 
+                   stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div data-mobile-menu-target="menu" class="hidden md:hidden">
+      <nav aria-label="Global" class="mt-6 border-t border-gray-100 pt-6 pb-6">
+        <!-- Main navigation for all users -->
+        <ul class="space-y-4 text-sm">
+          <% if user_signed_in? %>
+            <li>
+              <%= link_to "Dashboard", dashboard_path,
+                  class: "block text-green-600 transition hover:text-green-700 font-medium",
+                  data: { action: "click->mobile-menu#hideMenu" } %>
+            </li>
+          <% else %>
+            <li>
+              <%= link_to "prečo jesť sezónne?", root_path(anchor:"why-seasonal"),
+                  class: "block text-gray-500 transition hover:text-gray-500/75",
+                  data: { action: "click->mobile-menu#hideMenu" } %>
+            </li>
+            <li>
+              <a href="mailto:matej.lukasik@icloud.com"
+                 class="block text-gray-500 transition hover:text-gray-500/75"
+                 data-action="click->mobile-menu#hideMenu">kontakt</a>
+            </li>
+          <% end %>
+        </ul>
+      </nav>
+
+      <!-- Mobile Auth Section -->
+      <div class="mt-6 pt-6 border-t border-gray-100">
+        <% if user_signed_in? %>
+          <!-- Account section for signed-in users -->
+          <div class="space-y-4">
+            <%= link_to profile_path, 
+                data: { action: "click->mobile-menu#hideMenu" }, 
+                class: "block text-green-600 font-semibold text-center hover:text-green-700 transition-colors" do %>
+              <%= current_user.name %>
+            <% end %>
+            <%= link_to "Odhlásiť", destroy_user_session_path, 
+                data: { "turbo-method": :delete, action: "click->mobile-menu#hideMenu" }, 
+                class: "block w-full rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %>
+          </div>
+        <% else %>
+          <!-- Authentication links for signed-out users -->
+          <div class="space-y-3">
+            <%= link_to "Prihlásenie", new_user_session_path, 
+                data: { action: "click->mobile-menu#hideMenu" },
+                class: "block w-full rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %>
+            <%= link_to "Registrácia", new_user_registration_path, 
+                data: { action: "click->mobile-menu#hideMenu" },
+                class: "block w-full rounded-md bg-green-600 px-5 py-2.5 text-center text-sm font-medium text-white shadow transition hover:bg-green-500" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</header>

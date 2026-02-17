@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  name: "Bio Farma Test"
+  description: "Testovacia bio farma s čerstvým ovocím"
+  phone: "+421901234567"
+  address: "Hlavná 123, Bratislava"
+  latitude: 48.1486
+  longitude: 17.1077
+  is_active: true
+
+two:
+  user: two
+  name: "Záhradka Novák"
+  description: "Rodinná záhradka so zeleninou"
+  phone: "+421987654321"
+  address: "Záhradná 456, Košice"
+  latitude: 48.7164
+  longitude: 21.2611
+  is_active: true

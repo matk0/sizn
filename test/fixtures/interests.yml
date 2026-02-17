@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  food: apple
+  user: one
+  name: "Interested in fresh apples"
+
+two:
+  food: tomato
+  user: two
+  name: "Looking for organic tomatoes"

@@ -1,0 +1,91 @@
+<%= form_with model: store, local: true, html: { class: "space-y-6", multipart: true } do |f| %>
+
+  <!-- Store Basic Information -->
+  <div class="bg-gray-50 rounded-lg p-6">
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Základné informácie</h2>
+    <div class="space-y-4">
+      <div>
+        <label for="store_name" class="block text-sm font-medium text-gray-700">Názov *</label>
+        <%= f.text_field :name, id: "store_name", 
+            placeholder: "Napríklad: Babkina záhrada, Bio farma Novák...", 
+            class: field_css_classes(store, :name, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(store, :name) %>
+      </div>
+
+      <div>
+        <label for="store_description" class="block text-sm font-medium text-gray-700">Popis</label>
+        <p class="text-xs text-gray-500 mt-0.5">Opíšte čo predávate, odkiaľ pochádzajú vaše produkty, ako pestujete...</p>
+        <%= f.text_area :description, id: "store_description", rows: 4,
+            placeholder: "Predávame čerstvé ovocie a zeleninu z našej rodinnej farmy v Trnave. Všetky produkty sú pestované bez chemických postrekových látok...",
+            class: field_css_classes(store, :description, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(store, :description) %>
+      </div>
+
+      <!-- Profile Picture -->
+      <div>
+        <% if store.profile_picture.attached? %>
+          <div class="mb-4">
+            <p class="text-sm text-gray-600 mb-2">Aktuálna fotka:</p>
+            <%= image_tag store.profile_picture, class: "w-32 h-32 object-cover rounded-lg border" %>
+          </div>
+        <% end %>
+        
+        <label for="store_profile_picture" class="block text-sm font-medium text-gray-700">
+          <%= store.profile_picture.attached? ? "Zmeniť fotku" : "Pridať fotku e-stánku" %>
+        </label>
+        <p class="text-xs text-gray-500 mt-0.5">Nahrajte fotku vašej farmy, záhrady alebo produktov (max. 5MB)</p>
+        <%= f.file_field :profile_picture, id: "store_profile_picture", 
+            accept: "image/*",
+            class: "mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" %>
+        <%= error_message_for(store, :profile_picture) %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Information -->
+  <div class="bg-gray-50 rounded-lg p-6"
+       data-controller="places-autocomplete" 
+       data-places-autocomplete-api-key-value="<%= Rails.application.config.google_places_api_key %>"
+       data-places-autocomplete-country-value="sk"
+       data-places-autocomplete-language-value="sk"
+       data-places-autocomplete-use-new-api-value="false"
+       data-places-autocomplete-place-types-value='["address"]'>
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Kontaktné údaje</h2>
+    <div class="space-y-4">
+      <div>
+        <label for="store_address" class="block text-sm font-medium text-gray-700">Adresa *</label>
+        <p class="text-xs text-gray-500 mt-0.5">Zadajte presnú adresu vašej farmy/miesta predaja (ulica, číslo, mesto). Iba lokality na Slovensku.</p>
+        <%= f.text_field :address, 
+            data: { places_autocomplete_target: "input address" },
+            placeholder: "Napríklad: Hlavná 123, Trnava",
+            id: "store_address", 
+            class: field_css_classes(store, :address, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(store, :address) %>
+      </div>
+
+      <!-- Hidden fields for coordinates -->
+      <%= f.hidden_field :latitude, data: { places_autocomplete_target: "latitude" } %>
+      <%= f.hidden_field :longitude, data: { places_autocomplete_target: "longitude" } %>
+      <div>
+        <label for="store_phone" class="block text-sm font-medium text-gray-700">Telefónne číslo *</label>
+        <p class="text-xs text-gray-500 mt-0.5">Číslo na ktorom vás môžu zákazníci kontaktovať</p>
+        <%= f.telephone_field :phone, id: "store_phone", 
+            placeholder: "Napríklad: +421 900 123 456",
+            class: field_css_classes(store, :phone, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(store, :phone) %>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Submit Button -->
+  <div class="flex justify-between items-center">
+    <%= link_to store.persisted? ? store : dashboard_path, 
+        class: "inline-flex items-center px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2" do %>
+      Zrušiť
+    <% end %>
+    
+    <%= f.submit store.persisted? ? "Uložiť zmeny" : "Vytvoriť e-stánok", 
+        class: "inline-flex items-center px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 font-medium" %>
+  </div>
+<% end %>

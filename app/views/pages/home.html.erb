@@ -1,0 +1,77 @@
+<div class="text-center space-y-12">
+  <div class="text-center">
+    <h1 class="text-xl font-bold text-gray-900 mb-2">Práve je <%= Date.current.cweek %>. týždeň a v sezóne je:</h1>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-8">
+    <div class="bg-red-50 p-6 rounded-xl">
+      <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
+        Ovocie
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"> 
+        <%= render @fruits %>
+      </div>
+    </div>
+    <div class="bg-green-50 p-6 rounded-xl">
+      <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
+        Zelenina
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"> 
+        <%= render @vegetables %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Seasonal Section -->
+  <div id="why-seasonal" class="max-w-4xl mx-auto space-y-10 mt-16">
+    <div class="text-center">
+      <h1 class="text-xl font-bold text-gray-900 mb-4">Prečo jesť sezónne a lokálne?</h1>
+    </div>
+
+    <div class="space-y-8">
+      <div class="bg-green-50 p-8 rounded-xl">
+        <div class="flex items-center mb-6">
+          <span class="text-4xl mr-4">🌿</span>
+          <h2 class="text-2xl font-semibold text-gray-900 font-bold">Prírodný rytmus</h2>
+        </div>
+        <p class="text-gray-700 mb-6 leading-relaxed">
+          Jesť sezónne znamená prijímať potraviny, ktoré prirodzene rastú v konkrétnom období.
+        </p>
+        <ul class="space-y-3 text-gray-700">
+          <li class="flex items-center">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            Viac chuti
+          </li>
+          <li class="flex items-center">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            Viac živín
+          </li>
+          <li class="flex items-center">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            Menej pesticídov
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-blue-50 p-8 rounded-xl">
+        <div class="flex items-center mb-6">
+          <span class="text-4xl mr-4">🌍</span>
+          <h2 class="font-semibold text-gray-900 font-bold">Lokálna podpora</h2>
+        </div>
+        <p class="text-gray-700 leading-relaxed">
+          Podporou lokálnych farmárov znižujeme uhlíkovú stopu a zvyšujeme udržateľnosť.
+        </p>
+      </div>
+
+      <div class="bg-yellow-50 p-8 rounded-xl">
+        <div class="flex items-center mb-6">
+          <span class="text-4xl mr-4">💰</span>
+          <h2 class="font-semibold text-gray-900 font-bold">Ekonomickosť</h2>
+        </div>
+        <p class="text-gray-700 leading-relaxed">
+          Sezónne plodiny sú lacnejšie, pretože ich je dostatok a nepotrebujú dovoz.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

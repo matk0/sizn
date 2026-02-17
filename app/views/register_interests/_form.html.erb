@@ -1,0 +1,112 @@
+<%= form_with url: food_register_interest_path(food), 
+              local: !modal,
+              data: modal ? { 
+                controller: "form-modal",
+                action: "submit->form-modal#submit" 
+              } : {},
+              class: (modal ? 'space-y-3' : 'space-y-4') do |form| %>
+  
+  <%= form.hidden_field :interest_type, value: interest.interest_type %>
+  
+  <!-- Registration Fields -->
+  <div class="bg-gray-50 rounded-lg p-3 <%= modal ? 'space-y-2' : 'space-y-4' %>">
+    <h4 class="text-sm font-medium text-gray-900 mb-2">Registračné údaje</h4>
+    
+    <div class="grid grid-cols-1 <%= modal ? 'gap-2' : 'gap-4' %>">
+      <label for="user_email">
+        <span class="text-sm font-medium text-gray-700">Email</span>
+        <%= form.email_field :user_email, 
+                             value: user.email,
+                             required: true,
+                             id: "user_email",
+                             class: field_css_classes(user, :email, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(user, :email) %>
+      </label>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <label for="user_password">
+          <span class="text-sm font-medium text-gray-700">Heslo</span>
+          <%= form.password_field :user_password, 
+                                  required: true,
+                                  id: "user_password",
+                                  class: field_css_classes(user, :password, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+          <%= error_message_for(user, :password) %>
+        </label>
+
+        <label for="user_password_confirmation">
+          <span class="text-sm font-medium text-gray-700">Potvrdiť heslo</span>
+          <%= form.password_field :user_password_confirmation, 
+                                  required: true,
+                                  id: "user_password_confirmation",
+                                  class: field_css_classes(user, :password_confirmation, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+          <%= error_message_for(user, :password_confirmation) %>
+        </label>
+      </div>
+
+      <!-- GDPR Consent -->
+      <div class="flex items-start space-x-3">
+        <%= form.check_box :user_gdpr_consent, 
+                           required: true,
+                           id: "user_gdpr_consent",
+                           class: "mt-1 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" %>
+        <label for="user_gdpr_consent" class="text-sm">
+          <span class="font-medium text-gray-900">Súhlas so spracovaním osobných údajov *</span>
+          <p class="text-gray-600 mt-1">
+            Súhlasím so spracovaním svojich osobných údajov v súlade s 
+            <a href="/gdpr" class="text-blue-600 hover:text-blue-500">podmienkami ochrany osobných údajov</a>.
+            Tento súhlas je potrebný pre fungovanie služby.
+          </p>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interest Fields -->
+  <div class="<%= interest.sell? ? 'bg-green-50' : 'bg-blue-50' %> rounded-lg p-3">
+    <h4 class="text-sm font-medium text-gray-900 mb-2">
+      <% if interest.sell? %>
+        Vaša ponuka
+      <% else %>
+        Váš záujem
+      <% end %>
+    </h4>
+    
+    <label for="interest_name">
+      <span class="text-sm font-medium text-gray-700">
+        <% if interest.sell? %>
+          Popis ponuky
+        <% else %>
+          Popis záujmu
+        <% end %>
+      </span>
+      <%= form.text_field :interest_name, 
+                          value: interest.name || (interest.sell? ? "Predaj #{food.name}" : "Záujem o #{food.name}"),
+                          required: true,
+                          id: "interest_name",
+                          placeholder: interest.sell? ? "Napr. predám 10kg, bio kvalita, z vlastnej záhrady..." : "Napr. potrebujem 5kg, organické, pre domáce použitie...",
+                          class: field_css_classes(interest, :name, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+      <%= error_message_for(interest, :name) %>
+    </label>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="<%= modal ? 'mt-5 sm:mt-4 sm:flex sm:flex-row-reverse' : 'mt-6' %>">
+    <% if interest.sell? %>
+      <%= form.submit "Registrovať a ponúknuť predaj", 
+                      class: "inline-flex w-full justify-center rounded-md bg-green-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-500 #{modal ? 'sm:ml-3 sm:w-auto' : ''}" %>
+    <% else %>
+      <%= form.submit "Registrovať a prejaviť záujem", 
+                      class: "inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 #{modal ? 'sm:ml-3 sm:w-auto' : ''}" %>
+    <% end %>
+    
+    <% if modal %>
+      <button 
+        type="button" 
+        data-action="click->modal-url#close"
+        class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"
+      >
+        Zrušiť
+      </button>
+    <% end %>
+  </div>
+<% end %>

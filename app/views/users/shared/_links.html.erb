@@ -1,0 +1,25 @@
+<%- if controller_name != 'sessions' %>
+  <%= link_to t('app.links.sign_in'), new_session_path(resource_name), class: "w-full inline-block rounded-md bg-gray-100 px-4 py-2 text-lg font-medium text-gray-600 transition hover:text-gray-600/75" %><br />
+<% end %>
+
+<%- if devise_mapping.registerable? && controller_name != 'registrations' %>
+  <%= link_to t('app.links.sign_up'), new_registration_path(resource_name), class: "text-green-600 hover:text-green-700 underline" %><br />
+<% end %>
+
+<%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+  <%= link_to t('app.links.forgot_password'), new_password_path(resource_name), class: "text-gray-600 hover:text-gray-700 underline" %><br />
+<% end %>
+
+<%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
+  <%= link_to t('app.links.no_confirmation'), new_confirmation_path(resource_name), class: "text-gray-600 hover:text-gray-700 underline" %><br />
+<% end %>
+
+<%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
+  <%= link_to t('app.links.no_unlock'), new_unlock_path(resource_name), class: "text-gray-600 hover:text-gray-700 underline" %><br />
+<% end %>
+
+<%- if devise_mapping.omniauthable? %>
+  <%- resource_class.omniauth_providers.each do |provider| %>
+    <%= button_to t('app.links.sign_in_with', provider: OmniAuth::Utils.camelize(provider)), omniauth_authorize_path(resource_name, provider), data: { turbo: false }, class: "text-gray-600 hover:text-gray-700 underline" %><br />
+  <% end %>
+<% end %>

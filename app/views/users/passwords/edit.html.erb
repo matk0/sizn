@@ -1,0 +1,30 @@
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Change your password</h2>
+
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "space-y-4" }) do |f| %>
+    <%= f.hidden_field :reset_password_token %>
+
+    <label for="user_password">
+      <span class="text-sm font-medium text-gray-700">New password</span>
+      <% if @minimum_password_length %>
+        <p class="text-xs text-gray-500 mt-0.5">(<%= @minimum_password_length %> characters minimum)</p>
+      <% end %>
+      <%= f.password_field :password, autofocus: true, autocomplete: "new-password", id: "user_password", class: field_css_classes(resource, :password, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+      <%= error_message_for(resource, :password) %>
+    </label>
+
+    <label for="user_password_confirmation">
+      <span class="text-sm font-medium text-gray-700">Confirm new password</span>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", id: "user_password_confirmation", class: field_css_classes(resource, :password_confirmation, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+      <%= error_message_for(resource, :password_confirmation) %>
+    </label>
+
+    <div class="actions">
+      <%= f.submit t('app.forms.password_change.change_password'), class: "w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 font-bold text-lg" %>
+    </div>
+  <% end %>
+
+  <div class="mt-4 text-center">
+    <%= render "users/shared/links" %>
+  </div>
+</div>

@@ -1,0 +1,99 @@
+sk:
+  hello: "Ahoj svet"
+  
+  # ActiveRecord attribute translations
+  activerecord:
+    attributes:
+      user:
+        name: "Meno"
+        email: "Email"
+        phone: "Telefón"
+        password: "Heslo"
+        password_confirmation: "Potvrdenie hesla"
+        remember_me: "Zapamätať si ma"
+        current_password: "Súčasné heslo"
+        reset_password_token: "Token na obnovenie hesla"
+        confirmation_token: "Potvrdzovací token"
+        unlock_token: "Token na odomknutie"
+        
+      interest:
+        name: "Názov záujmu"
+        description: "Popis"
+        
+    models:
+      user: "Používateľ"
+      interest: "Záujem"
+      food: "Jedlo"
+      
+    errors:
+      messages:
+        blank: "nesmie byť prázdne"
+        too_short: "je príliš krátke (minimálne %{count} znakov)"
+        too_long: "je príliš dlhé (maximálne %{count} znakov)"
+        invalid: "má nesprávny formát"
+        confirmation: "sa nezhoduje s potvrdením"
+        taken: "už existuje"
+        not_found: "sa nenašiel"
+        already_confirmed: "bol už potvrdený"
+        not_locked: "nebol zamknutý"
+        not_saved:
+          one: "1 chyba zabránila uloženiu tohto záznamu:"
+          few: "%{count} chyby zabránili uloženiu tohto záznamu:"
+          other: "%{count} chýb zabránilo uloženiu tohto záznamu:"
+          
+  # Devise form helpers
+  helpers:
+    submit:
+      user:
+        create: "Registrovať"
+        update: "Aktualizovať"
+      user_session:
+        create: "Prihlásiť"
+      session:
+        create: "Prihlásiť"
+    label:
+      user:
+        name: "Meno"
+        email: "Email"
+        phone: "Telefón (voliteľné)"
+        password: "Heslo"
+        password_confirmation: "Potvrdenie hesla"
+        remember_me: "Zapamätať si ma"
+        current_password: "Súčasné heslo"
+        
+  # Application-specific translations
+  app:
+    buttons:
+      buy: "Chcem Kúpiť"
+      register: "Registrovať"
+      login: "Prihlásiť"
+      logout: "Odhlásiť"
+      cancel: "Zrušiť"
+      confirm: "Potvrdiť"
+      back: "Späť"
+      submit: "Odoslať"
+      
+    forms:
+      registration:
+        title: "Registrácia"
+        min_password_length: "(%{count} znakov minimálne)"
+      login:
+        title: "Prihlásenie"
+        submit: "Prihlásiť"
+        forgot_password: "Zabudnuté heslo?"
+      password_reset:
+        title: "Zabudnuté heslo?"
+        instructions: "Pošlite mi inštrukcie na obnovenie hesla"
+      password_change:
+        title: "Zmeniť heslo"
+        new_password: "Nové heslo"
+        confirm_new_password: "Potvrdiť nové heslo"
+        change_password: "Zmeniť heslo"
+        
+    links:
+      sign_in: "Prihlásiť sa"
+      sign_up: "Registrovať sa"
+      forgot_password: "Zabudnuté heslo?"
+      no_confirmation: "Nedostali ste potvrdzovací email?"
+      no_unlock: "Nedostali ste inštrukcie na odomknutie?"
+      sign_in_with: "Prihlásiť sa pomocou %{provider}"

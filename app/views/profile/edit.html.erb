@@ -1,0 +1,148 @@
+<div class="max-w-2xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-6">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Upraviť profil</h1>
+        <p class="text-gray-600">Zmeňte svoje osobné údaje a nastavenia</p>
+      </div>
+      <%= link_to profile_path, class: "inline-flex items-center px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2" do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Späť na profil
+      <% end %>
+    </div>
+
+    <!-- Form -->
+    <%= form_with model: @user, url: update_profile_path, local: true, html: { class: "space-y-6" } do |f| %>
+      <% if @user.errors.any? %>
+        <div class="bg-red-50 border border-red-200 rounded-md p-4">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800">Chyby vo formulári:</h3>
+              <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+                <% @user.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Personal Information -->
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Osobné údaje</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="user_name" class="block text-sm font-medium text-gray-700">Meno</label>
+            <%= f.text_field :name, id: "user_name", class: field_css_classes(@user, :name, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+            <%= error_message_for(@user, :name) %>
+          </div>
+
+          <div>
+            <label for="user_phone" class="block text-sm font-medium text-gray-700">Telefón</label>
+            <%= f.telephone_field :phone, id: "user_phone", class: field_css_classes(@user, :phone, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+            <%= error_message_for(@user, :phone) %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location Information -->
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Lokácia</h2>
+        
+        <div data-controller="places-autocomplete" 
+             data-places-autocomplete-api-key-value="<%= Rails.application.config.google_places_api_key %>"
+             data-places-autocomplete-country-value="sk"
+             data-places-autocomplete-language-value="sk"
+             data-places-autocomplete-use-new-api-value="false">
+          
+          <div class="space-y-4">
+            <div>
+              <label for="user_address" class="block text-sm font-medium text-gray-700">Mesto/Obec</label>
+              <p class="text-xs text-gray-500 mt-0.5">Zadajte len názov vášho mesta, obce alebo dediny. Presná adresa nie je potrebná.</p>
+              <%= f.text_field :address, 
+                  data: { places_autocomplete_target: "input address" },
+                  placeholder: "Napríklad: Bratislava, Košice, Prešov...",
+                  id: "user_address", 
+                  class: field_css_classes(@user, :address, "mt-1 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+              <%= error_message_for(@user, :address) %>
+            </div>
+
+            <!-- Hidden fields for coordinates -->
+            <%= f.hidden_field :latitude, data: { places_autocomplete_target: "latitude" } %>
+            <%= f.hidden_field :longitude, data: { places_autocomplete_target: "longitude" } %>
+
+            <div>
+              <label for="user_travel_radius" class="block text-sm font-medium text-gray-700">Maximálna vzdialenosť</label>
+              <p class="text-xs text-gray-500 mt-0.5">Koľko kilometrov ste ochotní cestovať za potravinami?</p>
+              <div class="mt-1 relative">
+                <%= f.number_field :travel_radius, 
+                    id: "user_travel_radius",
+                    min: 1, max: 500, step: 1,
+                    class: field_css_classes(@user, :travel_radius, "w-full rounded border-gray-300 shadow-sm sm:text-sm pr-12") %>
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                  <span class="text-gray-500 sm:text-sm">km</span>
+                </div>
+              </div>
+              <%= error_message_for(@user, :travel_radius) %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Settings -->
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Nastavenia účtu</h2>
+        <div class="space-y-4">
+          <div>
+            <label class="flex items-start space-x-3">
+              <%= f.check_box :marketing_consent, class: "mt-1" %>
+              <div class="text-sm">
+                <span class="font-medium text-gray-900">Marketingová komunikácia</span>
+                <p class="text-gray-600 mt-1">
+                  Súhlasím s posielaním marketingových emailov a noviniek o službe. 
+                  Tento súhlas môžete kedykoľvek odvolať.
+                </p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Info about unchangeable fields -->
+          <div class="bg-blue-50 border border-blue-200 rounded-md p-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <div class="ml-3">
+                <h3 class="text-sm font-medium text-blue-800">Informácie</h3>
+                <div class="mt-2 text-sm text-blue-700">
+                  <p>Pre zmenu emailovej adresy alebo hesla použite odkaz "Zmeniť heslo" v profile.</p>
+                  <p>GDPR súhlas nie je možné odvolať cez tento formulár - použite GDPR nastavenia.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex justify-between items-center">
+        <%= link_to profile_path, class: "inline-flex items-center px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2" do %>
+          Zrušiť
+        <% end %>
+        
+        <%= f.submit "Uložiť zmeny", class: "inline-flex items-center px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 font-medium" %>
+      </div>
+    <% end %>
+  </div>
+</div>

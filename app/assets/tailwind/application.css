@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* Custom font imports */
+@font-face {
+  font-family: 'Dongle';
+  src: url('Dongle-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dongle';
+  src: url('Dongle-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dongle';
+  src: url('Dongle-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+
+
+  .form-error-message {
+    @apply text-red-600 text-sm mt-1 block;
+  }
+
+  .form-field-success {
+    @apply border-green-500 focus:border-green-500 focus:ring-green-500;
+  }
+
+  /* Form field base styles to ensure consistent styling */
+  .form-field {
+    @apply block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm transition-colors px-3 py-2;
+  }
+
+  /* Input group for consistent form field spacing */
+  .form-group {
+    @apply space-y-1;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+
+  /* Application-wide input field height styling */
+  input[type='text'],
+  input[type='email'],
+  input[type='password'],
+  input[type='tel'],
+  input[type='search'],
+  input[type='url'],
+  input[type='number'],
+  textarea,
+  select {
+    @apply px-3 py-2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+
+  /* Mobile menu smooth transitions */
+  .mobile-menu-enter {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  
+  .mobile-menu-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  
+  .mobile-menu-exit {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .mobile-menu-exit-active {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+}
+
+@layer utilities {
+  .font-dongle-regular {
+    font-family: 'Dongle', sans-serif;
+    font-weight: 400;
+  }
+
+  .font-dongle-light {
+    font-family: 'Dongle', sans-serif;
+    font-weight: 300;
+  }
+
+  .font-dongle-bold {
+    font-family: 'Dongle', sans-serif;
+    font-weight: 700;
+  }
+
+  /* Form Error Styles - High specificity in utilities layer */
+  .form-field-error {
+    border-color: #ef4444;
+  }
+
+  .form-field-error:focus {
+    border-color: #ef4444;
+    --tw-ring-color: #ef4444;
+  }
+
+  input.form-field-error,
+  textarea.form-field-error,
+  select.form-field-error {
+    border-color: #ef4444;
+  }
+
+  input.form-field-error:focus,
+  textarea.form-field-error:focus,
+  select.form-field-error:focus {
+    border-color: #ef4444;
+    --tw-ring-color: #ef4444;
+  }
+
+  /* Flash message animations */
+  .flash-message {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  }
+
+  .flash-message.slide-out {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}

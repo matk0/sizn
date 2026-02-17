@@ -1,0 +1,65 @@
+<% if request.headers['Turbo-Frame'] || params[:modal] %>
+  <!-- Modal content version -->
+  <div class="sm:flex sm:items-start">
+    <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full <%= @interest.sell? ? 'bg-green-100' : 'bg-red-100' %> sm:mx-0 sm:h-10 sm:w-10">
+      <% if @interest.sell? %>
+        <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      <% else %>
+        <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      <% end %>
+    </div>
+    <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+      <h3 class="text-lg font-semibold leading-6 text-gray-900 mb-2" id="modal-title">
+        <% if @interest.sell? %>
+          Predaj <%= @food.name %>
+        <% else %>
+          Záujem o <%= @food.name %>
+        <% end %>
+      </h3>
+      <p class="text-sm text-gray-600 mb-4">
+        <% if @interest.sell? %>
+          Pre ponúknutie produktu na predaj sa musíte prihlásiť. Vyplňte formulár a automaticky vytvoríme vašu ponuku.
+        <% else %>
+          Pre prejavenie záujmu sa musíte registrovať. Vyplňte formulár a automaticky vytvoríme váš záujem.
+        <% end %>
+      </p>
+      
+      <%= render "form", food: @food, user: @user, interest: @interest, modal: true %>
+    </div>
+  </div>
+<% else %>
+  <!-- Full page version -->
+  <div class="max-w-2xl mx-auto px-4 py-8">
+    <div class="mb-8">
+      <%= link_to food_path(@food), class: "flex items-center text-blue-600 hover:text-blue-800 transition-colors" do %>
+        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Späť na <%= @food.name %>
+      <% end %>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-8">
+      <h1 class="text-2xl font-bold text-gray-900 mb-2">
+        <% if @interest.sell? %>
+          Predaj <%= @food.name %>
+        <% else %>
+          Záujem o <%= @food.name %>
+        <% end %>
+      </h1>
+      <p class="text-gray-600 mb-6">
+        <% if @interest.sell? %>
+          Pre ponúknutie produktu na predaj sa musíte prihlásiť. Vyplňte formulár a automaticky vytvoríme vašu ponuku.
+        <% else %>
+          Pre prejavenie záujmu sa musíte registrovať. Vyplňte formulár a automaticky vytvoríme váš záujem.
+        <% end %>
+      </p>
+      
+      <%= render "form", food: @food, user: @user, interest: @interest, modal: false %>
+    </div>
+  </div>
+<% end %>

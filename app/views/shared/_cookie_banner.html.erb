@@ -1,0 +1,180 @@
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 z-40 shadow-lg" style="display: none;">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+      <div class="flex-1">
+        <p class="text-sm">
+          <strong>Používame cookies</strong> pre zlepšenie vášho zážitku na našej stránke. 
+          Nevyhnutné cookies sú potrebné pre fungovanie stránky. 
+          <a href="<%= privacy_policy_path %>" class="underline hover:text-gray-300">Viac informácií</a>
+        </p>
+      </div>
+      
+      <div class="flex space-x-3">
+        <button id="cookie-settings" class="text-sm bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-md transition-colors">
+          Nastavenia
+        </button>
+        <button id="accept-necessary" class="text-sm bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-md transition-colors">
+          Len nevyhnutné
+        </button>
+        <button id="accept-all" class="text-sm bg-green-600 hover:bg-green-700 px-4 py-2 rounded-md transition-colors">
+          Súhlasím so všetkými
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cookie Settings Modal -->
+<div id="cookie-settings-modal" class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4" style="display: none;">
+  <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold">Nastavenia cookies</h2>
+        <button id="close-cookie-settings" class="text-gray-500 hover:text-gray-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="space-y-6">
+        <!-- Necessary Cookies -->
+        <div class="border-b pb-4">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="font-medium">Nevyhnutné cookies</h3>
+            <span class="text-sm text-gray-500">Vždy aktívne</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-2">
+            Tieto cookies sú nevyhnutné pre správne fungovanie stránky a nemožno ich vypnúť.
+          </p>
+          <ul class="text-xs text-gray-500 space-y-1">
+            <li>• Session cookie - prihlasovacie session</li>
+            <li>• CSRF token - ochrana proti útokom</li>
+            <li>• Cookie súhlas - pamätanie si vašich nastavení</li>
+          </ul>
+        </div>
+        
+        <!-- Functional Cookies -->
+        <div class="border-b pb-4">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="font-medium">Funkčné cookies</h3>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="functional-cookies" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+            </label>
+          </div>
+          <p class="text-sm text-gray-600 mb-2">
+            Umožňujú lepšiu funkcionalitu a personalizáciu stránky.
+          </p>
+          <ul class="text-xs text-gray-500 space-y-1">
+            <li>• Jazykové nastavenia</li>
+            <li>• "Zapamätaj si ma" funkcia</li>
+            <li>• Používateľské preferencie</li>
+          </ul>
+        </div>
+        
+        <!-- Analytics Cookies -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="font-medium">Analytické cookies</h3>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="analytics-cookies" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+            </label>
+          </div>
+          <p class="text-sm text-gray-600 mb-2">
+            Pomáhajú nám pochopiť, ako používate našu stránku, aby sme ju mohli zlepšovať.
+          </p>
+          <ul class="text-xs text-gray-500 space-y-1">
+            <li>• Štatistiky návštevnosti</li>
+            <li>• Analýza používania funkcií</li>
+            <li>• Meranie výkonu stránky</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="flex justify-end space-x-3 mt-6 pt-4 border-t">
+        <button id="save-cookie-preferences" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+          Uložiť nastavenia
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const cookieBanner = document.getElementById('cookie-banner');
+  const cookieSettingsModal = document.getElementById('cookie-settings-modal');
+  const acceptAllBtn = document.getElementById('accept-all');
+  const acceptNecessaryBtn = document.getElementById('accept-necessary');
+  const cookieSettingsBtn = document.getElementById('cookie-settings');
+  const closeCookieSettingsBtn = document.getElementById('close-cookie-settings');
+  const saveCookiePreferencesBtn = document.getElementById('save-cookie-preferences');
+  
+  // Check if user has already made a choice
+  if (!localStorage.getItem('cookieConsent')) {
+    cookieBanner.style.display = 'block';
+  }
+  
+  // Accept all cookies
+  acceptAllBtn.addEventListener('click', function() {
+    localStorage.setItem('cookieConsent', JSON.stringify({
+      necessary: true,
+      functional: true,
+      analytics: true,
+      timestamp: new Date().toISOString()
+    }));
+    cookieBanner.style.display = 'none';
+  });
+  
+  // Accept only necessary cookies
+  acceptNecessaryBtn.addEventListener('click', function() {
+    localStorage.setItem('cookieConsent', JSON.stringify({
+      necessary: true,
+      functional: false,
+      analytics: false,
+      timestamp: new Date().toISOString()
+    }));
+    cookieBanner.style.display = 'none';
+  });
+  
+  // Open cookie settings
+  cookieSettingsBtn.addEventListener('click', function() {
+    cookieSettingsModal.style.display = 'flex';
+    
+    // Load current preferences
+    const consent = JSON.parse(localStorage.getItem('cookieConsent') || '{}');
+    document.getElementById('functional-cookies').checked = consent.functional || false;
+    document.getElementById('analytics-cookies').checked = consent.analytics || false;
+  });
+  
+  // Close cookie settings
+  closeCookieSettingsBtn.addEventListener('click', function() {
+    cookieSettingsModal.style.display = 'none';
+  });
+  
+  // Save cookie preferences
+  saveCookiePreferencesBtn.addEventListener('click', function() {
+    const functional = document.getElementById('functional-cookies').checked;
+    const analytics = document.getElementById('analytics-cookies').checked;
+    
+    localStorage.setItem('cookieConsent', JSON.stringify({
+      necessary: true,
+      functional: functional,
+      analytics: analytics,
+      timestamp: new Date().toISOString()
+    }));
+    
+    cookieSettingsModal.style.display = 'none';
+    cookieBanner.style.display = 'none';
+  });
+  
+  // Close modal when clicking outside
+  cookieSettingsModal.addEventListener('click', function(e) {
+    if (e.target === cookieSettingsModal) {
+      cookieSettingsModal.style.display = 'none';
+    }
+  });
+});
+</script>

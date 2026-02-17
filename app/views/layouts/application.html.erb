@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "sízn" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="<%= asset_path('favicon-16x16.png') %>">
+    <link rel="icon" type="image/png" sizes="32x32" href="<%= asset_path('favicon-32x32.png') %>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<%= asset_path('apple-touch-icon.png') %>">
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": Rails.env.production? ? "reload" : "" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": Rails.env.production? ? "reload" : "" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen flex flex-col" data-controller="modal-url">
+    <%= render "layouts/responsive_navigation" %>
+    
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col mt-8">
+      
+      <%= render "shared/flash_messages" %>
+      
+      <div class="flex justify-center flex-1">
+        <%= yield %>
+      </div>
+      
+      <footer class="mt-16 border-t border-gray-100 py-8 text-center">
+        <div class="space-y-4">
+          <div class="space-y-2 text-gray-600">
+            <p>&copy; <%= Date.current.year %> sízn. Všetky práva vyhradené.</p>
+            <p>Vytvoril <a href="mailto:matej.lukasik@icloud.com">Matej Lukášik</a></p>
+          </div>
+          
+          <!-- Legal Links -->
+          <div class="flex flex-wrap justify-center space-x-4 text-sm text-gray-500">
+            <%= link_to "Zásady ochrany údajov", privacy_policy_path, class: "hover:text-gray-700 underline" %>
+            <%= link_to "Podmienky používania", terms_of_service_path, class: "hover:text-gray-700 underline" %>
+            <%= link_to "Cookie policy", cookie_policy_path, class: "hover:text-gray-700 underline" %>
+            <% if user_signed_in? %>
+              <%= link_to "GDPR nastavenia", gdpr_dashboard_path, class: "hover:text-gray-700 underline" %>
+            <% end %>
+          </div>
+        </div>
+      </footer>
+    </main>
+    
+    <!-- Global Modal with URL support -->
+    <%= render "shared/modal_with_url" %>
+    
+    <!-- Cookie Banner -->
+    <%= render "shared/cookie_banner" %>
+  </body>
+</html>

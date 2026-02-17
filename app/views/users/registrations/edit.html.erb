@@ -1,0 +1,113 @@
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg">
+  <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Edit <%= resource_name.to_s.humanize %></h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "space-y-4" }) do |f| %>
+    <%= render "users/shared/error_messages", resource: resource %>
+
+    <label for="user_name">
+      <span class="text-sm font-medium text-gray-700"><%= User.human_attribute_name(:name) %></span>
+      <%= f.text_field :name, autofocus: true, id: "user_name", class: field_css_classes(resource, :name, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+      <%= error_message_for(resource, :name) %>
+    </label>
+
+    <label for="user_email">
+      <span class="text-sm font-medium text-gray-700"><%= User.human_attribute_name(:email) %></span>
+      <%= f.email_field :email, autocomplete: "email", id: "user_email", class: field_css_classes(resource, :email, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+      <%= error_message_for(resource, :email) %>
+    </label>
+
+    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+      <div class="text-sm text-gray-600">Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+    <% end %>
+
+    <label for="user_phone">
+      <span class="text-sm font-medium text-gray-700"><%= t('helpers.label.user.phone') %></span>
+      <%= f.telephone_field :phone, id: "user_phone", class: field_css_classes(resource, :phone, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+      <%= error_message_for(resource, :phone) %>
+    </label>
+
+    <!-- Location Fields -->
+    <div data-controller="places-autocomplete" 
+         data-places-autocomplete-api-key-value="<%= Rails.application.config.google_places_api_key %>"
+         data-places-autocomplete-country-value="sk"
+         data-places-autocomplete-language-value="sk"
+         data-places-autocomplete-use-new-api-value="<%= Rails.env.test? ? 'false' : (ENV['USE_PLACES_AUTOCOMPLETE_ELEMENT'] != 'false') %>">
+      
+      <label for="user_address">
+        <span class="text-sm font-medium text-gray-700">Mesto/Obec *</span>
+        <p class="text-xs text-gray-500 mt-0.5">Zadajte len názov vášho mesta, obce alebo dediny. Presná adresa nie je potrebná.</p>
+        <%= f.text_field :address, 
+            data: { places_autocomplete_target: "input address" },
+            placeholder: "Napríklad: Bratislava, Košice, Prešov...",
+            id: "user_address", 
+            class: field_css_classes(resource, :address, "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm") %>
+        <%= error_message_for(resource, :address) %>
+      </label>
+
+      <!-- Hidden fields for coordinates -->
+      <%= f.hidden_field :latitude, data: { places_autocomplete_target: "latitude" } %>
+      <%= f.hidden_field :longitude, data: { places_autocomplete_target: "longitude" } %>
+    </div>
+
+    <label for="user_travel_radius">
+      <span class="text-sm font-medium text-gray-700">Maximálna vzdialenosť *</span>
+      <p class="text-xs text-gray-500 mt-0.5">Koľko kilometrov ste ochotní cestovať za potravinami?</p>
+      <div class="mt-0.5 relative">
+        <%= f.number_field :travel_radius, 
+            id: "user_travel_radius",
+            min: 1, max: 500, step: 1,
+            class: field_css_classes(resource, :travel_radius, "w-full rounded border-gray-300 shadow-sm sm:text-sm pr-12") %>
+        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+          <span class="text-gray-500 sm:text-sm">km</span>
+        </div>
+      </div>
+      <%= error_message_for(resource, :travel_radius) %>
+    </label>
+
+    <!-- Marketing Consent -->
+    <div class="pt-2">
+      <label class="flex items-start space-x-3">
+        <%= f.check_box :marketing_consent, class: "mt-1" %>
+        <div class="text-sm">
+          <span class="font-medium text-gray-900">Marketingová komunikácia</span>
+          <p class="text-gray-600 mt-1">
+            Súhlasím s posielaním marketingových emailov a noviniek o službe. 
+            Tento súhlas môžete kedykoľvek odvolať.
+          </p>
+        </div>
+      </label>
+    </div>
+
+    <label for="user_password">
+      <span class="text-sm font-medium text-gray-700">Password <em>(leave blank if you don't want to change it)</em></span>
+      <%= f.password_field :password, autocomplete: "new-password", id: "user_password", class: "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm" %>
+      <% if @minimum_password_length %>
+        <p class="text-xs text-gray-500 mt-0.5"><%= @minimum_password_length %> characters minimum</p>
+      <% end %>
+    </label>
+
+    <label for="user_password_confirmation">
+      <span class="text-sm font-medium text-gray-700">Password confirmation</span>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", id: "user_password_confirmation", class: "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm" %>
+    </label>
+
+    <label for="user_current_password">
+      <span class="text-sm font-medium text-gray-700">Current password <em>(we need your current password to confirm your changes)</em></span>
+      <%= f.password_field :current_password, autocomplete: "current-password", id: "user_current_password", class: "mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm" %>
+    </label>
+
+    <div class="actions">
+      <%= f.submit "Update", class: "w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 font-bold text-lg" %>
+    </div>
+  <% end %>
+
+  <div class="mt-8 pt-8 border-t border-gray-200">
+    <h3 class="text-lg font-bold text-gray-900 mb-4">Cancel my account</h3>
+    <p class="text-sm text-gray-600 mb-4">Unhappy?</p>
+    <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: "w-full bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 font-bold text-lg" %>
+  </div>
+
+  <div class="mt-4 text-center">
+    <%= link_to "Back", :back, class: "text-green-600 hover:text-green-800 underline" %>
+  </div>
+</div>
