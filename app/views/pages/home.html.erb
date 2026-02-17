@@ -8,17 +8,25 @@
       <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
         Ovocie
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"> 
-        <%= render @fruits %>
-      </div>
+      <% if @fruits.any? %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <%= render @fruits %>
+        </div>
+      <% else %>
+        <p class="text-gray-500">Aktuálne nie je v sezóne žiadne ovocie :-(</p>
+      <% end %>
     </div>
     <div class="bg-green-50 p-6 rounded-xl">
       <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
         Zelenina
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"> 
-        <%= render @vegetables %>
-      </div>
+      <% if @vegetables.any? %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <%= render @vegetables %>
+        </div>
+      <% else %>
+        <p class="text-gray-500">Aktuálne nie je v sezóne žiadna zelenina :-(</p>
+      <% end %>
     </div>
   </div>
 

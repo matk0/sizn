@@ -54,10 +54,10 @@
                   </li>
                 </ul>
               </nav>
-              <%= link_to "Prihlásenie", new_user_session_path, 
-                  class: "rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %>
-              <%= link_to "Registrácia", new_user_registration_path, 
-                  class: "rounded-md bg-green-600 px-5 py-2.5 text-sm font-medium text-white shadow transition hover:bg-green-500" %>
+              <%# <%= link_to "Prihlásenie", new_user_session_path, %> 
+              <%#     class: "rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %1> %>
+              <%# <%= link_to "Registrácia", new_user_registration_path, %> 
+              <%#     class: "rounded-md bg-green-600 px-5 py-2.5 text-sm font-medium text-white shadow transition hover:bg-green-500" %1> %>
             </div>
           <% end %>
 
@@ -120,31 +120,31 @@
       </nav>
 
       <!-- Mobile Auth Section -->
-      <div class="mt-6 pt-6 border-t border-gray-100">
-        <% if user_signed_in? %>
-          <!-- Account section for signed-in users -->
-          <div class="space-y-4">
-            <%= link_to profile_path, 
-                data: { action: "click->mobile-menu#hideMenu" }, 
-                class: "block text-green-600 font-semibold text-center hover:text-green-700 transition-colors" do %>
-              <%= current_user.name %>
-            <% end %>
-            <%= link_to "Odhlásiť", destroy_user_session_path, 
-                data: { "turbo-method": :delete, action: "click->mobile-menu#hideMenu" }, 
-                class: "block w-full rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %>
-          </div>
-        <% else %>
-          <!-- Authentication links for signed-out users -->
-          <div class="space-y-3">
-            <%= link_to "Prihlásenie", new_user_session_path, 
-                data: { action: "click->mobile-menu#hideMenu" },
-                class: "block w-full rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %>
-            <%= link_to "Registrácia", new_user_registration_path, 
-                data: { action: "click->mobile-menu#hideMenu" },
-                class: "block w-full rounded-md bg-green-600 px-5 py-2.5 text-center text-sm font-medium text-white shadow transition hover:bg-green-500" %>
-          </div>
-        <% end %>
-      </div>
+      <%# <div class="mt-6 pt-6 border-t border-gray-100"> %>
+      <%#   <% if user_signed_in? %1> %>
+      <%#     <!-- Account section for signed-in users --> %>
+      <%#     <div class="space-y-4"> %>
+      <%#       <%= link_to profile_path, %> 
+      <%#           data: { action: "click->mobile-menu#hideMenu" }, %> 
+      <%#           class: "block text-green-600 font-semibold text-center hover:text-green-700 transition-colors" do %1> %>
+      <%#         <%= current_user.name %1> %>
+      <%#       <% end %1> %>
+      <%#       <%= link_to "Odhlásiť", destroy_user_session_path, %> 
+      <%#           data: { "turbo-method": :delete, action: "click->mobile-menu#hideMenu" }, %> 
+      <%#           class: "block w-full rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %1> %>
+      <%#     </div> %>
+      <%#   <% else %1> %>
+      <%#     <!-- Authentication links for signed-out users --> %>
+      <%#     <div class="space-y-3"> %>
+      <%#       <%= link_to "Prihlásenie", new_user_session_path, %> 
+      <%#           data: { action: "click->mobile-menu#hideMenu" }, %>
+      <%#           class: "block w-full rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-gray-600 transition hover:text-gray-600/75" %1> %>
+      <%#       <%= link_to "Registrácia", new_user_registration_path, %> 
+      <%#           data: { action: "click->mobile-menu#hideMenu" }, %>
+      <%#           class: "block w-full rounded-md bg-green-600 px-5 py-2.5 text-center text-sm font-medium text-white shadow transition hover:bg-green-500" %1> %>
+      <%#     </div> %>
+      <%#   <% end %1> %>
+      <%# </div> %>
     </div>
   </div>
 </header>
