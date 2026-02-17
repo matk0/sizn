@@ -33,7 +33,7 @@ group :test do
   gem "capybara-screenshot"
   
   # Cucumber BDD testing framework
-  gem "cucumber-rails", "~> 3.0", require: false
+  gem "cucumber-rails", "~> 4.0", require: false
   gem "database_cleaner-active_record"
   gem "cucumber", "~> 9.0"
 end
